@@ -1,0 +1,432 @@
+{
+  "schema_version": "1.0",
+  "course": {
+    "course_id": "CS-FOUND-101",
+    "title": "Foundations of Computing",
+    "description": "A beginner course glossary for core computing vocabulary.",
+    "review_status": "reviewed",
+    "reviewed_by": "Curriculum review panel (two instructors)",
+    "reviewed_at": "2026-11-20",
+    "version": "1.0.0",
+    "source": "Reviewed course notes and instructor glossary"
+  },
+  "terms": [
+    {
+      "term_id": "T001",
+      "term": "algorithm",
+      "aliases": [
+        "procedure"
+      ],
+      "definitions": {
+        "beginner": "An algorithm is a finite set of clear steps. It solves a problem or completes a task.",
+        "intermediate": "An algorithm is an ordered, finite sequence of unambiguous steps that transforms an input into a desired output.",
+        "advanced": "An algorithm is a finite procedure that maps a defined input to an output, with correctness and efficiency judged against a specification."
+      },
+      "learning_hint": "Trace the steps with a small input before writing code.",
+      "worked_examples": [
+        {
+          "title": "Sorting three numbers",
+          "scenario": "Put the numbers 3, 1, and 2 in ascending order.",
+          "steps": [
+            "Compare 3 and 1; swap them to get 1, 3, 2.",
+            "Compare 3 and 2; swap them to get 1, 2, 3.",
+            "Check the result: the numbers are now in ascending order."
+          ],
+          "takeaway": "The algorithm is the ordered method, not the specific code that implements it."
+        }
+      ],
+      "related_terms": [
+        "program",
+        "function",
+        "recursion"
+      ],
+      "common_misconceptions": [
+        "An algorithm is not the same as code; one algorithm can be written in many programming languages."
+      ],
+      "source": "Course review panel, 2026-11-20"
+    },
+    {
+      "term_id": "T002",
+      "term": "program",
+      "aliases": [
+        "software program",
+        "application"
+      ],
+      "definitions": {
+        "beginner": "A program is a set of instructions that a computer follows to perform a task.",
+        "intermediate": "A program is an organized collection of instructions and data that a computer executes to perform one or more tasks.",
+        "advanced": "A program is an executable artifact built from source code, combining instructions and data structures to implement behavior on a computing platform."
+      },
+      "learning_hint": "Read a program from its entry point and follow the order of its instructions.",
+      "worked_examples": [
+        {
+          "title": "Adding two numbers",
+          "scenario": "A program needs to add the numbers 4 and 6 and show the result.",
+          "steps": [
+            "Store 4 and 6 in two variables.",
+            "Add the two values and store the result.",
+            "Display the result, which is 10."
+          ],
+          "takeaway": "A program turns a plan into instructions the computer can run."
+        }
+      ],
+      "related_terms": [
+        "algorithm",
+        "variable",
+        "function"
+      ],
+      "common_misconceptions": [
+        "A program is not the same as the programming language used to write it."
+      ],
+      "source": "Course review panel, 2026-11-20"
+    },
+    {
+      "term_id": "T003",
+      "term": "variable",
+      "aliases": [
+        "variable binding"
+      ],
+      "definitions": {
+        "beginner": "A variable is a named storage location. It holds a value that can change while a program runs.",
+        "intermediate": "A variable is a symbolic name bound to a value or memory location. It lets a program store and update data during execution.",
+        "advanced": "A variable is an identifier associated with a typed storage location or immutable binding, whose scope and lifetime are set by the language and declaration context."
+      },
+      "learning_hint": "Say the variable name, its current value, and where that value is used.",
+      "worked_examples": [
+        {
+          "title": "Tracking a game score",
+          "scenario": "A game starts with a score of 0 and adds 10 points for each correct answer.",
+          "steps": [
+            "Create a variable named score and set it to 0.",
+            "After a correct answer, add 10 to score.",
+            "Read score to display the current total."
+          ],
+          "takeaway": "The name stays the same while the stored value can change."
+        }
+      ],
+      "related_terms": [
+        "program",
+        "function",
+        "array"
+      ],
+      "common_misconceptions": [
+        "A variable is not a fixed value; assignment can replace the value while keeping the name."
+      ],
+      "source": "Course review panel, 2026-11-20"
+    },
+    {
+      "term_id": "T004",
+      "term": "function",
+      "aliases": [
+        "subroutine",
+        "routine"
+      ],
+      "definitions": {
+        "beginner": "A function is a named block of code. It performs a task and can return a result.",
+        "intermediate": "A function is a reusable named block of code that accepts inputs, performs a defined task, and optionally returns a value.",
+        "advanced": "A function is a callable abstraction that binds parameters to arguments, runs a defined computation, and returns a value or effect according to its contract."
+      },
+      "learning_hint": "Identify the function's inputs, its job, and the result it returns.",
+      "worked_examples": [
+        {
+          "title": "Converting Celsius to Fahrenheit",
+          "scenario": "A weather display needs Fahrenheit values but stores Celsius temperatures.",
+          "steps": [
+            "Define a function named to_fahrenheit that accepts one Celsius value.",
+            "Multiply the value by 9, divide by 5, and add 32.",
+            "Return the converted value and display it."
+          ],
+          "takeaway": "The function packages one reusable calculation behind a clear name."
+        }
+      ],
+      "related_terms": [
+        "program",
+        "variable",
+        "recursion"
+      ],
+      "common_misconceptions": [
+        "A function does not have to return a value; some functions perform an action instead."
+      ],
+      "source": "Course review panel, 2026-11-20"
+    },
+    {
+      "term_id": "T005",
+      "term": "loop",
+      "aliases": [
+        "iteration",
+        "repetition"
+      ],
+      "definitions": {
+        "beginner": "A loop is a control structure that repeats a block of instructions. It continues until a condition is met.",
+        "intermediate": "A loop is a control structure that repeatedly runs a block while a condition holds or for each item in a collection.",
+        "advanced": "A loop is an iteration construct that repeatedly evaluates a condition or traverses a sequence, with termination, state changes, and complexity analyzed explicitly."
+      },
+      "learning_hint": "Name the stopping condition and the change that moves the loop toward it.",
+      "worked_examples": [
+        {
+          "title": "Printing numbers 1 to 5",
+          "scenario": "A teacher wants to print the first five positive integers.",
+          "steps": [
+            "Set a counter to 1.",
+            "While the counter is at most 5, print it and add 1.",
+            "Stop when the counter becomes 6."
+          ],
+          "takeaway": "A clear stopping condition keeps the repetition finite."
+        }
+      ],
+      "related_terms": [
+        "algorithm",
+        "variable",
+        "array"
+      ],
+      "common_misconceptions": [
+        "A loop is not always infinite; a correct loop changes state or has a clear stopping condition."
+      ],
+      "source": "Course review panel, 2026-11-20"
+    },
+    {
+      "term_id": "T006",
+      "term": "debugging",
+      "aliases": [
+        "debug",
+        "fault finding"
+      ],
+      "definitions": {
+        "beginner": "Debugging is the process of finding, understanding, and fixing errors in a program.",
+        "intermediate": "Debugging is a systematic process of reproducing a defect, locating its cause, fixing it, and checking that the fix works.",
+        "advanced": "Debugging is an evidence-driven process of reproducing, isolating, and correcting defects, then verifying the fix and guarding against regressions."
+      },
+      "learning_hint": "Reproduce the problem, inspect the evidence, and test one change at a time.",
+      "worked_examples": [
+        {
+          "title": "Fixing an off-by-one error",
+          "scenario": "A loop prints only four items when five are expected.",
+          "steps": [
+            "Reproduce the output with a five-item list.",
+            "Inspect the loop bounds and find that the last index is excluded.",
+            "Adjust the condition, rerun the case, and add a check for five items."
+          ],
+          "takeaway": "The fix is confirmed by evidence, not by guessing."
+        }
+      ],
+      "related_terms": [
+        "program",
+        "variable",
+        "function"
+      ],
+      "common_misconceptions": [
+        "Debugging is not just changing code until the error disappears; the cause should be understood and verified."
+      ],
+      "source": "Course review panel, 2026-11-20"
+    },
+    {
+      "term_id": "T007",
+      "term": "array",
+      "aliases": [
+        "list",
+        "array data structure"
+      ],
+      "definitions": {
+        "beginner": "An array is an ordered collection of values stored under one name and accessed by position.",
+        "intermediate": "An array is an indexed collection of elements, usually of the same type, stored in a fixed or dynamic sequence.",
+        "advanced": "An array is a contiguous or logically indexed sequence of elements with constant-time access by position and implementation-specific bounds and resizing rules."
+      },
+      "learning_hint": "Track the index and the value stored at that position.",
+      "worked_examples": [
+        {
+          "title": "Storing daily temperatures",
+          "scenario": "A weather log stores the temperature for each day of a week.",
+          "steps": [
+            "Create an array with seven positions.",
+            "Store Monday's temperature at index 0 and Tuesday's at index 1.",
+            "Read index 0 to retrieve Monday's value."
+          ],
+          "takeaway": "The index identifies one value inside the ordered collection."
+        }
+      ],
+      "related_terms": [
+        "variable",
+        "loop",
+        "database"
+      ],
+      "common_misconceptions": [
+        "Array positions often start at zero in many languages, so the first item is not always index one."
+      ],
+      "source": "Course review panel, 2026-11-20"
+    },
+    {
+      "term_id": "T008",
+      "term": "database",
+      "aliases": [
+        "data store",
+        "DB"
+      ],
+      "definitions": {
+        "beginner": "A database is an organized collection of data that can be stored, searched, and updated.",
+        "intermediate": "A database is a structured collection of data managed by a system that supports storage, querying, updates, and access control.",
+        "advanced": "A database is a structured, persistent data collection managed by a database management system that enforces schemas, queries, transactions, and access controls."
+      },
+      "learning_hint": "Ask what data is stored, how records are identified, and who can access them.",
+      "worked_examples": [
+        {
+          "title": "Looking up a student record",
+          "scenario": "A school office needs one student's contact details from a large list.",
+          "steps": [
+            "Identify the student table and its student ID field.",
+            "Query the table for the matching ID.",
+            "Return only the requested record and check access permissions."
+          ],
+          "takeaway": "The database organizes data so a precise query can find one record."
+        }
+      ],
+      "related_terms": [
+        "array",
+        "program",
+        "cache"
+      ],
+      "common_misconceptions": [
+        "A database is not just a spreadsheet; it adds structure, constraints, queries, and controlled access."
+      ],
+      "source": "Course review panel, 2026-11-20"
+    },
+    {
+      "term_id": "T009",
+      "term": "API",
+      "aliases": [
+        "application programming interface"
+      ],
+      "definitions": {
+        "beginner": "An API is a defined way for programs to communicate. One program requests work or data from another.",
+        "intermediate": "An API is a documented contract that defines how software components exchange requests, responses, data formats, and errors.",
+        "advanced": "An API is a documented interface contract specifying operations, inputs, outputs, errors, and compatibility guarantees so independent software components can interact."
+      },
+      "learning_hint": "Find the operation name, the required inputs, and the expected response.",
+      "worked_examples": [
+        {
+          "title": "Weather app requesting a forecast",
+          "scenario": "A weather app needs a forecast from a separate weather service.",
+          "steps": [
+            "Read the API contract for the forecast operation.",
+            "Send the location and requested date in the documented format.",
+            "Check the response status and display the returned forecast."
+          ],
+          "takeaway": "The API contract makes the exchange predictable for both programs."
+        }
+      ],
+      "related_terms": [
+        "program",
+        "function",
+        "database"
+      ],
+      "common_misconceptions": [
+        "An API is not a user interface; it is an interface for software components."
+      ],
+      "source": "Course review panel, 2026-11-20"
+    },
+    {
+      "term_id": "T010",
+      "term": "recursion",
+      "aliases": [
+        "recursive call",
+        "recursive function"
+      ],
+      "definitions": {
+        "beginner": "Recursion is a technique where a function calls itself. Each call handles a smaller version of the problem.",
+        "intermediate": "Recursion is a problem-solving technique in which a function calls itself on smaller inputs until it reaches a base case.",
+        "advanced": "Recursion is a control flow pattern in which a function invokes itself on reduced subproblems, requiring a base case and a call stack whose depth affects memory use."
+      },
+      "learning_hint": "Write the base case first, then show how each call gets smaller.",
+      "worked_examples": [
+        {
+          "title": "Calculating a factorial",
+          "scenario": "Find the factorial of 4, written as 4!.",
+          "steps": [
+            "Use the base case 0! = 1.",
+            "For n greater than 0, return n times factorial of n minus 1.",
+            "Expand 4! into 4 x 3 x 2 x 1 and stop at 0!."
+          ],
+          "takeaway": "The base case ends the chain of self-calls."
+        }
+      ],
+      "related_terms": [
+        "algorithm",
+        "function",
+        "loop"
+      ],
+      "common_misconceptions": [
+        "Recursion is not repetition without a base case; every recursive design needs a stopping condition."
+      ],
+      "source": "Course review panel, 2026-11-20"
+    },
+    {
+      "term_id": "T011",
+      "term": "version control",
+      "aliases": [
+        "source control",
+        "VCS"
+      ],
+      "definitions": {
+        "beginner": "Version control is a system that records changes to files. It lets you review or restore earlier versions.",
+        "intermediate": "Version control is a tool that tracks file changes over time, supports collaboration, and allows teams to review, merge, or revert work.",
+        "advanced": "Version control is a repository-based system that records snapshots or deltas, supports branching and merging, and provides auditability and recovery for project history."
+      },
+      "learning_hint": "Describe what changed, why it changed, and which saved version you can return to.",
+      "worked_examples": [
+        {
+          "title": "Saving a project before an experiment",
+          "scenario": "A learner wants to try a risky change without losing a working version.",
+          "steps": [
+            "Commit the current working files with a clear message.",
+            "Create a branch for the experiment and make the change there.",
+            "Compare results and merge only if the experiment succeeds."
+          ],
+          "takeaway": "Saved versions make experiments reversible and reviewable."
+        }
+      ],
+      "related_terms": [
+        "program",
+        "debugging",
+        "database"
+      ],
+      "common_misconceptions": [
+        "Version control is not only for teams; a single learner can use it to track experiments and undo mistakes."
+      ],
+      "source": "Course review panel, 2026-11-20"
+    },
+    {
+      "term_id": "T012",
+      "term": "cache",
+      "aliases": [
+        "caching",
+        "cache memory"
+      ],
+      "definitions": {
+        "beginner": "A cache is a fast storage area that keeps copies of data for quicker access later.",
+        "intermediate": "A cache is a temporary store that keeps frequently used data close at hand to reduce repeated work or slow access.",
+        "advanced": "A cache is a bounded, fast-access store of copied or computed data that trades memory for latency, with eviction and consistency policies."
+      },
+      "learning_hint": "Ask what is cached, how long it stays valid, and what happens when it is stale.",
+      "worked_examples": [
+        {
+          "title": "Caching a repeated calculation",
+          "scenario": "A page recalculates the same summary every time it loads.",
+          "steps": [
+            "Compute the summary once and store it with a cache key.",
+            "On the next request, check the cache before recomputing.",
+            "Expire the entry when the underlying data changes."
+          ],
+          "takeaway": "The cache saves work but needs a plan for stale data."
+        }
+      ],
+      "related_terms": [
+        "database",
+        "program",
+        "API"
+      ],
+      "common_misconceptions": [
+        "A cache is not a permanent source of truth; cached data can be stale and may need invalidation."
+      ],
+      "source": "Course review panel, 2026-11-20"
+    }
+  ]
+}

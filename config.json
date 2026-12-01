@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "glossary": {
+    "default_path": "data/glossary/course_glossary.json",
+    "max_file_bytes": 200000,
+    "default_learner_level": "beginner",
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ]
+  },
+  "readability": {
+    "beginner": {
+      "max_words": 28,
+      "max_average_sentence_words": 16
+    },
+    "intermediate": {
+      "max_words": 45,
+      "max_average_sentence_words": 22
+    },
+    "advanced": {
+      "max_words": 70,
+      "max_average_sentence_words": 30
+    }
+  },
+  "feedback": {
+    "max_comment_characters": 500,
+    "max_term_characters": 120,
+    "ratings": [
+      "helpful",
+      "not_helpful"
+    ]
+  },
+  "storage": {
+    "feedback_dir": "var/feedback"
+  }
+}
