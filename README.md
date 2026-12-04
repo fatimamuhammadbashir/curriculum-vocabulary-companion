@@ -39,6 +39,25 @@ boundary between "reviewed content" and "not found" visible.
 requirements.txt   # intentionally contains no packages
 ```
 
+## Live demo
+
+**Wordbank:** https://fip-wordbank.vercel.app
+
+The deployment is a static Vite build plus one Vercel Python function. Vercel functions use ephemeral `/tmp` storage, so feedback records on the live site may reset when a function instance recycles. Use the local browser server for persistent data.
+
+## Browser application (Wordbank)
+
+The React client covers term lookup, the reviewed glossary, level-aware definitions, worked examples, related terms, provenance and local feedback.
+
+```bash
+cd frontend
+npm install
+npm run build
+cd ..
+python vocab.py serve-ui
+```
+
+Open `http://127.0.0.1:8000`. For frontend development, run the API in one terminal and `npm run dev` in `frontend/` (port 5178).
 ## Quick start
 
 Run commands from the project root:
@@ -289,7 +308,7 @@ Run the full suite from the project root:
 python -B -X utf8 -m unittest discover -s tests
 ```
 
-Current result: **174 tests pass**.
+Current result: **194 tests pass**.
 
 The suite covers configuration validation, term normalization, readability
 metrics, glossary loading and review validation, exact and alias retrieval,
@@ -333,7 +352,7 @@ The final implementation was checked for:
 - The sample glossary is a demonstration, not an authoritative curriculum.
 - Feedback uses simple append-only JSONL without multi-process locking or user
   authentication; it is intended for a single local learner or reviewer.
-- There is no web interface or packaging step in this prototype.
+- The browser app is a single-user interface; there is no authentication, database or multi-user persistence.
 
 ## Status
 

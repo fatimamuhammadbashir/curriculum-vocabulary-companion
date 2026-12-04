@@ -22,6 +22,16 @@ from .render import (
 from .retrieval import get_worked_examples, glossary_summary, lookup_term
 
 
+def _port_number(value: str) -> int:
+    try:
+        port = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError("port must be a whole number") from None
+    if port < 1 or port > 65535:
+        raise argparse.ArgumentTypeError("port must be between 1 and 65535")
+    return port
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Build the command line parser."""
 
@@ -102,6 +112,36 @@ def build_parser() -> argparse.ArgumentParser:
         help="Validate the reviewed glossary.",
         description="Validate the reviewed glossary.",
     )
+
+    serve_parser = subparsers.add_parser(
+        "serve-ui",
+        parents=[common],
+        help="Serve the Wordbank browser app and local JSON API.",
+        description=(
+            "Serve the built React app and the read-only glossary API on the "
+            "local machine. Feedback posted by the browser is written to the "
+            "same local JSONL store as the CLI."
+        ),
+    )
+    serve_parser.add_argument(
+        "--host",
+        default="127.0.0.1",
+        help="Bind address (default: 127.0.0.1).",
+    )
+    serve_parser.add_argument(
+        "--port",
+        type=_port_number,
+        default=8000,
+        help="Local port (default: 8000).",
+    )
+    serve_parser.add_argument(
+        "--static-dir",
+        help="Directory containing the built frontend (default: frontend/dist).",
+    )
+    serve_parser.add_argument(
+        "--feedback-dir",
+        help="Local feedback directory for the browser app (defaults to config).",
+    )
     return parser
 
 
@@ -171,6 +211,26 @@ def main(argv: Sequence[str] | None = None) -> int:
             report = validate_glossary(glossary, config)
             print(to_json(report) if args.as_json else render_validation(report))
             return 0 if report["ready"] else 1
+
+        if args.command == "serve-ui":
+            from .service import VocabularyService
+            from .web_server import run_web_server
+
+            service = VocabularyService(
+                glossary,
+                config,
+                feedback_dir=args.feedback_dir,
+            )
+            try:
+                return run_web_server(
+                    service,
+                    host=args.host,
+                    port=args.port,
+                    static_dir=args.static_dir,
+                )
+            except OSError as exc:
+                print(f"Error: could not start server: {exc}", file=sys.stderr)
+                return 2
 
         parser.error(f"Unknown command: {args.command}")
         return 2

@@ -55,3 +55,9 @@ class InputError(VocabCompanionError):
     """A command input value is invalid."""
 
     code = "input_error"
+
+
+class NotFoundError(VocabCompanionError):
+    """A requested reviewed glossary entry does not exist."""
+
+    code = "not_found"
