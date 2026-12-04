@@ -58,6 +58,7 @@ python vocab.py serve-ui
 ```
 
 Open `http://127.0.0.1:8000`. For frontend development, run the API in one terminal and `npm run dev` in `frontend/` (port 5178).
+
 ## Quick start
 
 Run commands from the project root:
